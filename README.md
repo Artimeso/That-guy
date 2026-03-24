@@ -1,97 +1,87 @@
-# 那个谁 (That Guy)
+<div align="center">
 
-一款以"汽水珠"为视觉载体，具备"嘴碎+护短"动态 AI 人格的桌面端反拖延伴学/办公辅助工具。
+# 💧 那个谁 (That Guy)
+**你的赛博护短办公搭子 | 专治各种“任务瘫痪”与“不想上班”**
 
-## 核心功能
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)]()
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey.svg)]()
+[![License](https://img.shields.io/badge/License-MIT-green.svg)]()
 
-### 桌面悬浮宠物
-- 半透明毛玻璃面板，悬浮于屏幕右下角（可拖拽）
-- 3D 拟物汽水珠角色：呼吸动效、鼠标视线追踪、戳弄 Q 弹反馈
-- 系统托盘常驻，关闭窗口自动隐藏到后台
+*(<img width="978" height="780" alt="屏幕截图 2026-03-24 125712" src="https://github.com/user-attachments/assets/6d9436e2-3e7f-4828-827b-51c04cbc180f" />
+)*
 
-### AI 任务拆解（大象切片机）
-- 接入 OpenAI 格式 API（默认 DeepSeek），流式打字机回复
-- 嘴碎吐槽人格：暴力拆解任务为"只需1分钟的半步"
-- 情绪识别：检测到崩溃时自动切换温柔心理师模式
+</div>
 
-### 专注模式（马步遮罩）
-- 点击「干了！」进入悬浮胶囊监工态，不遮挡桌面操作
-- 60秒倒计时 + 三级紧迫度视觉反馈（冰蓝→琥珀→鲜红）
-- 超时未完成强制弹出全屏惩罚房：愤怒红色角色 + AI 暴躁嘲讽
+---
 
-### 大脑闪存盒
-- 专注模式下 `Ctrl+Space` 全局快捷键呼出
-- 快速记录杂念，本地持久化，吐槽语录反馈后自动关闭
+## 💡 为什么会有【那个谁】？
 
-## 技术栈
+你是不是也经常这样：面对庞大的工作量，脑子一团浆糊，理不清头绪。中途极易分心，干着干着就跑去刷短视频，最后一天过去什么也没干，陷入极度的自责？
 
-- **框架**：Electron 39 + electron-vite 5
-- **前端**：React 19 + TypeScript + TailwindCSS 3
-- **AI**：OpenAI 格式 API（SSE 流式），支持 DeepSeek / OpenAI / Moonshot 等
-- **特性**：无边框透明窗口、系统托盘、全局快捷键、多窗口架构
+市面上的番茄钟冷冰冰，只会催你；待办清单密密麻麻，只会吓你。
+**【那个谁】不一样。它是一个常驻在你电脑右下角、晶莹剔透、嘴碎但极其护短的“琥珀色小水珠”。**
 
-## 开发
+它不逼你完成大项目，它只用 AI 帮你把任务切碎成“闭着眼都能做完的半步”。如果你摸鱼，它会贴脸骂你；如果你崩溃，它会温柔安慰你。
 
-```bash
-# 安装依赖
-npm install --ignore-scripts
-npx electron-builder install-app-deps
-node node_modules/electron/install.js
+---
 
-# 启动开发模式
-npm run dev
-```
+## ✨ 核心杀手锏 (Features)
 
-如果 Electron 下载慢，设置镜像：
+*   🔪 **大象切片机 (AI 降维打击)**：写 5000 字报告想死？输入给它，它会强行帮你拆解成：“先建个空白文档，把标题打上。就一分钟，干不干？”
+*   💊 **专注胶囊 (悬浮监工)**：接下任务后，它会变成一个极其精致的迷你悬浮胶囊，带有 5 分钟微型倒计时。不挡视线，但余光永远能看到它在死死盯着你。
+*   💥 **惩罚房 (贴脸开大)**：如果倒计时归零你还在摸鱼？胶囊瞬间爆炸！全屏黑化，水珠变红，强行接管你的屏幕劈头盖脸嘲讽你，直到你乖乖去干活。
+*   📥 **大脑闪存盒 (防分心神器)**：专注时突然想吃炸鸡？按下快捷键，输入杂念，水珠“啊呜”一口吞下帮你记住，让你瞬间切断分心路径，回到心流。
 
-```bash
-# PowerShell
-$env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
-```
+---
 
-## 打包
+## 🚀 下载与安装 (Installation)
 
-```bash
-# 清理缓存
-Remove-Item -Recurse -Force out, dist -ErrorAction SilentlyContinue
+前往右侧的[Releases](https://github.com/Artimeso/That-guy/releases) 页面，下载最新版本：
 
-# 编译
-npx electron-vite build
+1. **📦 标准安装版 (`that-guy-Setup.exe`)**：适合日常主力使用，支持开机自启、创建桌面快捷方式。
+2. **🍃 免安装绿色版 (`that-guy-Portable.exe`)**：极客最爱！无需安装，双击即用，不留痕迹，放在 U盘里带走。
 
-# 打包 Windows 安装程序
-npx electron-builder --win
-```
+---
 
-产物位于 `dist/that-guy-1.0.0-setup.exe`。
+## ⚙️ 快速上手指南 (Usage)
 
-## 配置 AI
+### 1. 唤醒与配置
+*   运行软件后，水珠会出现在屏幕右下角。系统托盘区也会出现它的专属图标。
+*   **⚠️ 极其重要：** 首次使用，请**右键点击系统托盘的图标**，选择 **【⚙️ 偏好设置】**。
+*   在设置面板中填入你自己的 **DeepSeek API Key**（前往 DeepSeek 官网免费申请），并根据喜好设置你的“专属专注时间”和“开机自启”。
 
-编辑 `src/renderer/src/lib/ai.ts` 顶部三个常量：
+### 2. 开始你的防拖延之旅
+*   点击右下角的小水珠，在输入框倾诉你的“拖延借口”。
+*   接受它给你的“半步任务”，看着它变成倒计时胶囊。
+*   **完成任务**：点击胶囊上的 `[做完了]`，迎接它的夸奖。
+*   **紧急续命**：如果时间不够，点击 `[+2分钟]` 防止被惩罚。
 
-```typescript
-const API_BASE_URL = 'https://api.deepseek.com'
-const API_KEY = 'sk-your-key-here'
-const MODEL = 'deepseek-chat'
-```
+---
 
-兼容所有 OpenAI 格式的 API 服务。
+## ⚠️ 注意事项与常见问题 (FAQ)
 
-## 项目结构
+*   **Q: Windows 提示“未知发布者”并拦截安装？**
+    *   A: 这是独立开发者未购买昂贵代码签名证书的正常现象。点击 `更多信息` -> `仍要运行` 即可放心食用。本项目代码完全开源，绝无流氓行为。
+*   **Q: 为什么我输入文字后它没反应？**
+    *   A: 请检查电脑网络是否通畅，以及【偏好设置】中的 API Key 是否填写正确且有余额。
+*   **Q: 点击关闭（×）为什么它还在？**
+    *   A: 为了随时待命，点击关闭按钮它只会隐藏到**系统后台托盘**。如需彻底退出，请右键托盘图标选择“彻底退出”。
+*   **Q: 我的 API Key 安全吗？**
+    *   A: 绝对安全。密钥仅通过 `localStorage` 保存在你电脑的本地硬盘中，直接与大模型服务器通信，作者不会、也无法获取你的任何私密信息。
 
-```
-src/
-├── main/              # Electron 主进程
-│   ├── index.ts       # 窗口管理、托盘、IPC、全局快捷键
-│   └── store.ts       # 闪存盒本地持久化
-├── preload/           # 预加载脚本（IPC 桥接）
-└── renderer/          # React 渲染进程
-    └── src/
-        ├── App.tsx              # 路由分发（主界面/遮罩/闪存盒）
-        ├── lib/ai.ts            # AI API 调用 + System Prompt
-        └── components/
-            ├── BlobCharacter.*   # 汽水珠角色（3D tilt + 呼吸 + 压扁）
-            ├── ChatBubble.*      # 毛玻璃聊天气泡（流式打字机）
-            ├── ChatInput.tsx     # 输入框
-            ├── FocusMask.*       # 专注模式（胶囊态 + 惩罚态）
-            └── FlashBox.*        # 大脑闪存盒
-```
+---
+
+## 🛠️ 技术栈 (Tech Stack)
+
+*   **框架**: Electron + Vite + React + TypeScript
+*   **样式**: TailwindCSS (极致毛玻璃光影映射)
+*   **UI/美术**: Figma + 即梦 Jimeng AI 生成
+*   **AI 大脑**: 深度集成 DeepSeek API 大语言模型
+
+---
+
+### 💖 结语
+
+开发这个软件的初衷，是为了拯救像我一样深度拖延、饱受“任务瘫痪”折磨的自己。如果你觉得这个“嘴碎的赛博搭子”真的帮到了你，请在右上角给我点一个 ⭐ **Star**！这对我非常重要！
+
+如果有任何奇葩的想法或 Bug，欢迎提 Issue！我们一起让它变得更聪明！
