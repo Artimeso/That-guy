@@ -1,0 +1,76 @@
+/* ── 容器：只负责 3D tilt（JS 控制） ── */
+.blob-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform;
+}
+
+/* ── 图片：只负责呼吸 + 投影 ── */
+.blob-img {
+  width: 180px;
+  height: auto;
+  transform-origin: center bottom;
+  animation: slime-breathe 5s infinite ease-in-out;
+  filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.2));
+  will-change: transform;
+}
+
+/* hover 微亮 */
+.blob-wrap:hover .blob-img:not(.blob-pressed) {
+  filter:
+    drop-shadow(0 18px 14px rgba(0, 0, 0, 0.25))
+    brightness(1.05);
+}
+
+/* 按下压扁：覆盖动画 */
+.blob-pressed {
+  animation-play-state: paused !important;
+  transform: scaleX(1.12) scaleY(0.84) translateY(6px) !important;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.3)) !important;
+  transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), filter 0.12s ease !important;
+}
+
+/* ── 迷你（胶囊用） ── */
+.blob-wrap-mini {
+  transform: none !important;
+}
+
+.blob-img-mini {
+  width: 72px;
+  animation-duration: 7s;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+  transform-origin: center center;
+  position: relative;
+  top: 2px;
+}
+
+/* ═══════════════════════════════
+   呼吸动画：柔和 + 间歇性微颤
+   不含 perspective/rotate，纯净的 scale+translateY
+   ═══════════════════════════════ */
+@keyframes slime-breathe {
+  0%   { transform: scale(1, 1) translateY(0); }
+
+  /* 吸气：微微上浮拉长 */
+  15%  { transform: scale(0.99, 1.015) translateY(-3px); }
+
+  /* 呼气：微微下沉压扁 */
+  30%  { transform: scale(1.01, 0.99) translateY(1.5px); }
+
+  /* 恢复 */
+  42%  { transform: scale(1, 1) translateY(0); }
+
+  /* 平静间歇 */
+  72%  { transform: scale(1, 1) translateY(0); }
+
+  /* 微颤"眨眼"：温和的 squash & stretch */
+  76%  { transform: scale(1.03, 0.94) translateY(2.5px); }
+  80%  { transform: scale(0.97, 1.04) translateY(-1.5px); }
+  85%  { transform: scale(1, 1) translateY(0); }
+
+  100% { transform: scale(1, 1) translateY(0); }
+}

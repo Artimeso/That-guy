@@ -1,0 +1,273 @@
+/* ═══════════════════════════════════
+   那个谁 · 流体果冻 Slime
+   马卡龙材质 / 无发光 / 果冻体积感
+   ═══════════════════════════════════ */
+
+.slime-stage {
+  position: relative;
+  width: 160px;
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0 auto;
+  animation: stage-float 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ── 底部椭圆淡影 ── */
+.slime-shadow {
+  position: absolute;
+  bottom: 0;
+  width: 80px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(80, 60, 100, 0.18);
+  filter: blur(6px);
+  animation: shadow-breathe 4s ease-in-out infinite;
+}
+
+/* ── 果冻主体 ──
+   马卡龙色渐变：baby blue → 淡藤紫 → 蜜桃粉
+   inset shadow 模拟半透明果冻体积 */
+.slime-body {
+  position: relative;
+  width: 115px;
+  height: 105px;
+  background: linear-gradient(
+    155deg,
+    #a8dce6 0%,
+    #c0b8e8 45%,
+    #f2c4cf 100%
+  );
+  border-radius: 60% 44% 48% 56% / 55% 48% 56% 46%;
+  animation: morph 12s ease-in-out infinite;
+  cursor: pointer;
+  user-select: none;
+  -webkit-app-region: no-drag;
+
+  box-shadow:
+    /* 顶部内打光：果冻表面透光 */
+    inset 0 12px 20px -4px rgba(255, 255, 255, 0.45),
+    /* 底部内阴影：体积厚度感 */
+    inset 0 -14px 22px -6px rgba(120, 90, 160, 0.25),
+    /* 侧面内散射：半透明折射 */
+    inset 6px 0 14px -6px rgba(180, 210, 240, 0.2),
+    inset -6px 0 14px -6px rgba(230, 170, 200, 0.15),
+    /* 底部微弱投影 */
+    0 6px 12px -4px rgba(80, 60, 100, 0.15),
+    0 2px 4px rgba(80, 60, 100, 0.08);
+
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: border-radius, transform;
+  margin-bottom: 10px;
+}
+
+/* 悬停：Q弹压扁 */
+.slime-body:hover {
+  transform: scaleX(1.08) scaleY(0.93);
+}
+
+/* 按下：更深的压扁 */
+.slime-body:active {
+  transform: scaleX(1.14) scaleY(0.86);
+  transition-duration: 0.1s;
+}
+
+/* 戳弄弹跳 */
+.slime-poked {
+  animation:
+    morph 12s ease-in-out infinite,
+    squish 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ── 体内折射光斑 ── */
+.slime-refract {
+  position: absolute;
+  top: 55%;
+  left: 15%;
+  width: 35%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(200, 220, 255, 0.3) 0%,
+    transparent 70%
+  );
+  filter: blur(6px);
+  animation: refract-drift 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.slime-refract-2 {
+  position: absolute;
+  top: 25%;
+  right: 18%;
+  width: 22%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(240, 190, 210, 0.25) 0%,
+    transparent 70%
+  );
+  filter: blur(5px);
+  animation: refract-drift 10s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+/* ── 顶部高光弧 ── */
+.slime-sheen {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(2px);
+  pointer-events: none;
+  animation: sheen-shift 12s ease-in-out infinite;
+}
+
+/* ── 脸部容器 ── */
+.slime-face {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 18px;
+  pointer-events: none;
+}
+
+/* ── 眼睛 ──
+   大椭圆深色虹膜 + 高光 = 经典软萌风 */
+.slime-eye {
+  width: 20px;
+  height: 22px;
+  background: rgba(50, 40, 70, 0.88);
+  border-radius: 45% 45% 50% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: blink 4.5s ease-in-out infinite;
+  position: relative;
+  box-shadow:
+    0 1px 3px rgba(50, 40, 70, 0.2);
+}
+
+.slime-eye-L {
+  animation-delay: 0s;
+  transform: rotate(-3deg);
+}
+
+.slime-eye-R {
+  animation-delay: 0.06s;
+  transform: rotate(3deg);
+}
+
+/* 虹膜（深色圆） */
+.slime-iris {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  position: relative;
+  animation: iris-look 7s ease-in-out infinite;
+}
+
+/* 主高光：大白点 */
+.slime-glint {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* 副高光：小白点 */
+.slime-glint-sm {
+  position: absolute;
+  bottom: 5px;
+  right: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ═══════════════════════
+   关键帧动画
+   ═══════════════════════ */
+
+/* 形态蠕动：不规则有机变形
+   值域 42%~62%，相邻帧平滑过渡 */
+@keyframes morph {
+  0%, 100% { border-radius: 60% 44% 48% 56% / 55% 48% 56% 46%; }
+  10%      { border-radius: 52% 48% 56% 44% / 48% 58% 44% 54%; }
+  20%      { border-radius: 44% 56% 52% 48% / 56% 44% 52% 48%; }
+  30%      { border-radius: 48% 52% 44% 58% / 52% 46% 58% 44%; }
+  40%      { border-radius: 56% 44% 58% 46% / 44% 56% 46% 56%; }
+  50%      { border-radius: 46% 58% 48% 52% / 58% 42% 54% 48%; }
+  60%      { border-radius: 58% 46% 44% 56% / 46% 54% 48% 56%; }
+  70%      { border-radius: 44% 52% 56% 48% / 54% 48% 44% 58%; }
+  80%      { border-radius: 52% 46% 48% 58% / 48% 56% 52% 44%; }
+  90%      { border-radius: 48% 56% 54% 46% / 44% 52% 48% 58%; }
+}
+
+/* 柔浮 */
+@keyframes stage-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+/* 戳弄弹跳 */
+@keyframes squish {
+  0%   { transform: scale(1, 1); }
+  15%  { transform: scale(1.18, 0.82); }
+  35%  { transform: scale(0.9, 1.12); }
+  55%  { transform: scale(1.06, 0.95); }
+  75%  { transform: scale(0.98, 1.03); }
+  100% { transform: scale(1, 1); }
+}
+
+/* 底影随呼吸缩放 */
+@keyframes shadow-breathe {
+  0%, 100% { transform: scaleX(1); opacity: 0.18; }
+  50%      { transform: scaleX(1.12); opacity: 0.12; }
+}
+
+/* 体内折射漂移 */
+@keyframes refract-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+  33%      { transform: translate(5px, -3px); opacity: 0.22; }
+  66%      { transform: translate(-3px, 4px); opacity: 0.35; }
+}
+
+/* 顶部高光弧微移 */
+@keyframes sheen-shift {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.5; }
+  50%      { transform: translateX(-46%) scaleX(0.9); opacity: 0.38; }
+}
+
+/* 眨眼：快速闭合+微延迟双眼 */
+@keyframes blink {
+  0%, 38%, 44%, 100% { transform: scaleY(1) rotate(var(--eye-rot, 0deg)); }
+  41%                { transform: scaleY(0.08) rotate(var(--eye-rot, 0deg)); }
+}
+
+/* 瞳孔/虹膜游移 */
+@keyframes iris-look {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(2px, 1px); }
+  40%      { transform: translate(-1px, 0.5px); }
+  60%      { transform: translate(1.5px, -1px); }
+  80%      { transform: translate(-0.5px, 1px); }
+}

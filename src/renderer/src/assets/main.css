@@ -1,0 +1,82 @@
+@import './base.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent !important;
+  width: 380px;
+  height: 520px;
+}
+
+#root {
+  width: 380px;
+  height: 520px;
+  background: transparent;
+}
+
+/* ── 毛玻璃面板 ── */
+.widget-panel {
+  width: 380px;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    165deg,
+    rgba(20, 20, 40, 0.55) 0%,
+    rgba(30, 25, 50, 0.65) 50%,
+    rgba(15, 15, 35, 0.6) 100%
+  );
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 -4px 16px rgba(120, 160, 255, 0.06) inset;
+  overflow: hidden;
+  position: relative;
+  -webkit-app-region: drag;
+}
+
+/* 互动元素不可拖拽 */
+input, button, a, .blob-wrap, .chat-bubble, .chat-bubble-wrapper {
+  -webkit-app-region: no-drag;
+}
+
+/* 面板顶部微光装饰 */
+.widget-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(160, 200, 255, 0.3),
+    transparent
+  );
+}
+
+/* ── 消息淡入动画 ── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}

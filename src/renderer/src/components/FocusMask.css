@@ -1,0 +1,621 @@
+/* ═══════════════════════════════════
+   专注模式 · 开局选时间 (Pick)
+   ═══════════════════════════════════ */
+
+.pick-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pick-card {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 40px 26px;
+  background: rgba(12, 12, 28, 0.88);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  animation: pill-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 380px;
+}
+
+.pick-task-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(168, 200, 230, 0.4);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.pick-task {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  max-width: 300px;
+  line-height: 1.65;
+}
+
+.pick-divider {
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pick-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 400;
+}
+
+.pick-options {
+  display: flex;
+  gap: 10px;
+}
+
+.pick-btn {
+  padding: 9px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pick-btn:hover {
+  color: rgba(10, 10, 30, 0.95);
+  background: linear-gradient(135deg, #82d2ff 0%, #b4a0ff 50%, #ffb4d2 100%);
+  border-color: transparent;
+  transform: scale(1.06);
+  box-shadow: 0 0 20px rgba(130, 180, 255, 0.3);
+}
+
+.pick-btn:active {
+  transform: scale(0.96);
+}
+
+/* ═══════════════════════════════════
+   专注模式 · 胶囊态 (Pill)
+   ═══════════════════════════════════ */
+
+.pill-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+  pointer-events: none;
+}
+
+.pill-capsule {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 72px;
+  padding: 0 10px 0 4px;
+  background: rgba(12, 12, 28, 0.82);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 20px rgba(100, 160, 220, 0.06);
+  animation: pill-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 520px;
+}
+
+/* ── 迷你果冻 ── */
+.mini-slime {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-slime-body {
+  width: 32px;
+  height: 28px;
+  background: linear-gradient(155deg, #a8dce6, #c0b8e8, #f2c4cf);
+  border-radius: 55% 47% 52% 49% / 53% 49% 47% 55%;
+  animation: mini-morph 8s ease-in-out infinite;
+  position: relative;
+  box-shadow:
+    inset 0 6px 10px -3px rgba(255, 255, 255, 0.35),
+    inset 0 -6px 10px -3px rgba(120, 90, 160, 0.2),
+    0 3px 8px -2px rgba(80, 60, 100, 0.15);
+}
+
+.mini-eyes {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 7px;
+}
+
+.mini-eye {
+  width: 6px;
+  height: 7px;
+  background: rgba(50, 40, 70, 0.85);
+  border-radius: 45% 45% 50% 50%;
+  position: relative;
+}
+
+.mini-eye::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* ── 任务文字 ── */
+.pill-task {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.2px;
+}
+
+/* ── 倒计时 ── */
+.pill-timer {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  letter-spacing: 0.5px;
+  padding: 0 2px;
+}
+
+.pill-timer-normal {
+  color: rgba(168, 220, 230, 0.9);
+}
+
+.pill-timer-warn {
+  color: rgba(255, 200, 100, 0.95);
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+.pill-timer-critical {
+  color: rgba(255, 100, 90, 1);
+  animation: timer-shake 0.4s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(255, 80, 70, 0.4);
+}
+
+/* ── 续命按钮 ── */
+.pill-extend-btn {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pill-extend-btn:hover {
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.pill-extend-btn:active {
+  transform: scale(0.94);
+}
+
+/* ── 我废了按钮 ── */
+.pill-gentle-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.pill-gentle-btn:hover {
+  background: rgba(255, 200, 100, 0.12);
+  border-color: rgba(255, 200, 100, 0.2);
+  transform: scale(1.1);
+}
+
+.pill-gentle-btn:active {
+  transform: scale(0.92);
+}
+
+/* ── 做完了按钮 ── */
+.pill-done-btn {
+  flex-shrink: 0;
+  padding: 7px 18px;
+  border: none;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(10, 10, 30, 0.95);
+  background: linear-gradient(135deg, #82d2ff 0%, #b4a0ff 50%, #ffb4d2 100%);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill-done-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 16px rgba(130, 180, 255, 0.35);
+}
+
+.pill-done-btn:active {
+  transform: scale(0.96);
+}
+
+/* ═══════════════════════════════════
+   专注模式 · 温柔态 (Gentle)
+   ═══════════════════════════════════ */
+
+.gentle-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 12, 25, 0.85);
+  backdrop-filter: blur(16px) saturate(0.8);
+  -webkit-backdrop-filter: blur(16px) saturate(0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: gentle-in 0.6s ease-out;
+}
+
+.gentle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 44px 32px;
+  background: linear-gradient(165deg, rgba(40, 30, 55, 0.5), rgba(30, 25, 45, 0.6));
+  border: 1px solid rgba(255, 200, 140, 0.08);
+  border-radius: 24px;
+  box-shadow:
+    0 16px 64px rgba(0, 0, 0, 0.35),
+    0 0 60px rgba(255, 180, 100, 0.04);
+  animation: settings-card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  max-width: 380px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gentle-glow {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 200, 120, 0.08) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.gentle-emoji {
+  font-size: 36px;
+  margin-bottom: 20px;
+  animation: gentle-float 3s ease-in-out infinite;
+}
+
+.gentle-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 220, 180, 0.8);
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 28px;
+  max-width: 300px;
+}
+
+.gentle-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.gentle-btn-rest {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(10, 10, 30, 0.9);
+  background: linear-gradient(135deg, rgba(255, 210, 140, 0.9), rgba(255, 180, 120, 0.9));
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gentle-btn-rest:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 20px rgba(255, 190, 120, 0.3);
+}
+
+.gentle-btn-retry {
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 200, 140, 0.15);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 200, 140, 0.6);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gentle-btn-retry:hover {
+  color: rgba(255, 200, 140, 0.85);
+  border-color: rgba(255, 200, 140, 0.3);
+  background: rgba(255, 200, 140, 0.06);
+}
+
+@keyframes gentle-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* ═══════════════════════════════════
+   专注模式 · 惩罚态 (Penalty)
+   ═══════════════════════════════════ */
+
+.penalty-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 5, 8, 0.88);
+  backdrop-filter: blur(16px) saturate(0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: penalty-slam 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.penalty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 48px 36px;
+  background: linear-gradient(165deg, rgba(60, 20, 25, 0.5), rgba(40, 15, 20, 0.6));
+  border: 1px solid rgba(255, 80, 60, 0.12);
+  border-radius: 24px;
+  box-shadow:
+    0 16px 64px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 60, 40, 0.06);
+  animation: card-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  max-width: 480px;
+}
+
+/* ── 愤怒果冻 ── */
+.angry-slime {
+  width: 80px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: angry-float 1.2s ease-in-out infinite;
+}
+
+.angry-slime-body {
+  width: 64px;
+  height: 56px;
+  background: linear-gradient(155deg, #e85050, #d44030, #ff7050);
+  border-radius: 55% 47% 52% 49% / 53% 49% 47% 55%;
+  animation: angry-morph 2s ease-in-out infinite;
+  position: relative;
+  box-shadow:
+    inset 0 8px 14px -4px rgba(255, 150, 130, 0.4),
+    inset 0 -10px 16px -4px rgba(120, 20, 10, 0.35),
+    0 4px 20px rgba(220, 60, 40, 0.25),
+    0 0 30px rgba(255, 60, 40, 0.1);
+}
+
+.angry-eyes {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 12px;
+}
+
+.angry-eye {
+  width: 14px;
+  height: 10px;
+  background: rgba(40, 10, 10, 0.9);
+  border-radius: 2px 2px 50% 50%;
+  position: relative;
+}
+
+.angry-eye::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 5px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 200, 180, 0.85);
+}
+
+.angry-eye-L { transform: rotate(8deg) skewX(-8deg); }
+.angry-eye-R { transform: rotate(-8deg) skewX(8deg); }
+
+/* ── 惩罚文字 ── */
+.penalty-roast {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 180, 160, 0.92);
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 14px;
+  max-width: 380px;
+}
+
+.penalty-task {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 28px;
+  letter-spacing: 0.3px;
+}
+
+/* ── 惩罚按钮 ── */
+.penalty-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.penalty-btn-retry {
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 100, 80, 0.2);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 160, 140, 0.9);
+  background: rgba(255, 60, 40, 0.1);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.penalty-btn-retry:hover {
+  background: rgba(255, 60, 40, 0.2);
+  border-color: rgba(255, 100, 80, 0.35);
+}
+
+.penalty-btn-done {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(10, 10, 30, 0.95);
+  background: linear-gradient(135deg, #82d2ff 0%, #b4a0ff 50%, #ffb4d2 100%);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.penalty-btn-done:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px rgba(130, 180, 255, 0.3);
+}
+
+/* ── 角落装饰（惩罚） ── */
+.penalty-corner {
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.penalty-corner-tl {
+  top: -80px;
+  left: -80px;
+  background: rgba(255, 60, 40, 0.8);
+}
+
+.penalty-corner-br {
+  bottom: -80px;
+  right: -80px;
+  background: rgba(200, 40, 30, 0.8);
+}
+
+/* ═══════════════════════
+   关键帧动画
+   ═══════════════════════ */
+
+@keyframes pill-enter {
+  from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mini-morph {
+  0%, 100% { border-radius: 55% 47% 52% 49% / 53% 49% 47% 55%; }
+  25%      { border-radius: 47% 55% 49% 53% / 49% 53% 55% 47%; }
+  50%      { border-radius: 53% 49% 55% 47% / 47% 55% 49% 53%; }
+  75%      { border-radius: 49% 53% 47% 55% / 55% 47% 53% 49%; }
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+@keyframes timer-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-2px); }
+  75%      { transform: translateX(2px); }
+}
+
+@keyframes penalty-slam {
+  0%   { opacity: 0; transform: scale(1.08); }
+  40%  { opacity: 1; transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes angry-morph {
+  0%, 100% { border-radius: 55% 44% 50% 48% / 50% 48% 52% 46%;  transform: scale(1); }
+  25%      { border-radius: 48% 54% 46% 56% / 54% 44% 48% 56%;  transform: scale(1.04, 0.96); }
+  50%      { border-radius: 52% 46% 56% 44% / 46% 56% 44% 52%;  transform: scale(0.96, 1.04); }
+  75%      { border-radius: 46% 52% 48% 54% / 52% 48% 56% 44%;  transform: scale(1.03, 0.97); }
+}
+
+@keyframes angry-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}

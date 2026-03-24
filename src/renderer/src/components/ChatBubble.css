@@ -1,0 +1,65 @@
+/* ── 悬浮卡片容器 ── */
+.chat-bubble-wrapper {
+  animation: bubble-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 2;
+}
+
+/* ── 毛玻璃悬浮卡片 ── */
+.chat-bubble {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 14px 16px;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  position: relative;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.chat-bubble::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── 文字 ── */
+.chat-bubble-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  word-break: break-word;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+}
+
+/* ── 打字光标 ── */
+.chat-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: rgba(168, 210, 230, 0.7);
+  border-radius: 1px;
+  animation: cursor-blink 0.6s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
